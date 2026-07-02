@@ -5,3 +5,30 @@ server:
 spring:
   application:
     name: my-spring-ai
+  ai:
+    dashscope:
+      api-key: sk-0422040b318e4efdba8f07d7cd8f6539
+      chat:
+        options:
+          model: qwen-max
+      embedding:
+        options:
+          model: text-embedding-v3 #向量模型
+          dimensions: 1024 #向量维度维度
+    openai: #openai配置
+      base-url: https://dashscope.aliyuncs.com/compatible-mode #阿里百炼api地址
+      api-key: sk-0422040b318e4efdba8f07d7cd8f6539
+      chat:
+        options:
+          model: qwen-max #阿里百炼 模型名称
+        enabled: false #关闭OpenAI配置
+      embedding:
+        enabled: false #关闭openai的embedding，否则会启动报错，容器中会存在2个EmbeddingModel
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG
